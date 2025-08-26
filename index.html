@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Generator Pro - 10X Better Prompts</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">AI Prompt Generator Pro</h1>
+            <p class="header-subtitle">Transform simple ideas into world-class AI prompts with context intelligence</p>
+            
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Topic</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Context</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Generate</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Step 1: Topic Input -->
+            <section class="wizard-step active" id="step1">
+                <div class="step-content">
+                    <h2 class="step-title">What's your main topic or idea?</h2>
+                    <p class="step-description">Start with your core concept - we'll gather the context needed to create professional-grade prompts.</p>
+                    
+                    <div class="input-container">
+                        <input 
+                            type="text" 
+                            id="topicInput" 
+                            class="form-control topic-input" 
+                            placeholder="Enter your topic (e.g., learn digital marketing, start a business, improve productivity)"
+                            maxlength="200"
+                        >
+                        <div class="input-examples">
+                            <span class="examples-label">Examples:</span>
+                            <button type="button" class="example-btn" data-example="learn something new">learn something new</button>
+                            <button type="button" class="example-btn" data-example="improve productivity">improve productivity</button>
+                            <button type="button" class="example-btn" data-example="start a business">start a business</button>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button id="continueBtn" class="btn btn--primary btn--lg" disabled>
+                            Continue to Context Questions
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Context Questions -->
+            <section class="wizard-step" id="step2">
+                <div class="step-content">
+                    <h2 class="step-title">Help us understand your context</h2>
+                    <p class="step-description">These 5 questions will help generate prompts tailored to your specific needs and situation.</p>
+                    
+                    <form id="contextForm" class="context-form">
+                        <!-- Question cards will be populated by JavaScript -->
+                    </form>
+                    
+                    <div class="step-actions">
+                        <button type="button" id="backBtn" class="btn btn--outline">
+                            Back to Topic
+                        </button>
+                        <button type="button" id="generatePromptsBtn" class="btn btn--primary btn--lg" disabled>
+                            <span class="btn-text">Generate Advanced Prompts</span>
+                            <div class="loading-spinner hidden"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Generated Prompts -->
+            <section class="wizard-step" id="step3">
+                <div class="step-content">
+                    <h2 class="step-title">Your Professional AI Prompts</h2>
+                    <p class="step-description">World-class prompts crafted with advanced frameworks and your specific context.</p>
+                    
+                    <div class="prompts-container" id="promptsContainer">
+                        <!-- Generated prompts will appear here -->
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" id="modifyBtn" class="btn btn--outline">
+                            Modify Context
+                        </button>
+                        <button type="button" id="regenerateBtn" class="btn btn--secondary">
+                            Regenerate Prompts
+                        </button>
+                        <button type="button" id="startOverBtn" class="btn btn--primary">
+                            Start New Topic
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
